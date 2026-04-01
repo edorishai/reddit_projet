@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}🎀 Nouveau Salon - GameShare{% endblock %}
+
+{% block body %}
+<div style="max-width: 650px; margin: 40px auto; padding: 20px;">
+    
+    {# Fil d'ariane mignon #}
+    <div style="margin-bottom: 20px; font-size: 0.9rem; color: #ffb3cc;">
+        🏠 Accueil > 🎮 Créer un nouveau salon
+    </div>
+
+    <div class="sidebar-card" style="padding: 30px; border: 3px solid #ffe4f0; background: white; border-radius: 30px; box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2); position: relative;">
+        
+        {# Titre stylisé #}
+        <h2 style="color: #ff6b9d; font-family: 'Pacifico', cursive; text-align: center; margin-bottom: 30px; font-size: 2rem;">
+            🎮 Créer un salon 🎀
+        </h2>
+        
+        <p style="text-align: center; color: #9e7fa0; font-size: 0.9rem; margin-top: -20px; margin-bottom: 30px;">
+            Crée un espace magique pour ta communauté ! ✨
+        </p>
+
+        {{ form_start(form) }}
+            
+            {# Champ NOM #}
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">🌸 Nom du salon :</label>
+                {{ form_widget(form.nom, {
+                    'attr': {
+                        'placeholder': 'ex: Animal-Crossing-Fans', 
+                        'style': 'width:100%; padding:12px; border-radius:15px; border: 2px solid #ffb3cc; background-color:white; outline: none;'
+                    }
+                }) }}
+                <div style="color: #ff3d7f; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">
+                    {{ form_errors(form.nom) }}
+                </div>
+            </div>
+
+            {# Champ DESCRIPTION #}
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">✨ Description :</label>
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'placeholder': 'De quoi va-t-on parler ici ? 🐱', 
+                        'style': 'width:100%; padding:12px; border-radius:15px; border: 2px solid #ffb3cc; min-height: 120px; font-family: inherit; outline: none;'
+                    }
+                }) }}
+                <div style="color: #ff3d7f; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+
+            {# Bouton de validation #}
+            <button type="submit" class="btn-kawaii btn-kawaii-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; border: none; ">
+                ✨ Fonder le salon ! ✨
+            </button>
+
+            {# Bouton Annuler #}
+            <a href="{{ path('app_accueil') }}" style="display: block; text-align: center; margin-top: 20px; color: #ffb3cc; text-decoration: none; font-size: 0.9rem; transition: 0.3s;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#ffb3cc'">
+                ❌ Annuler et repartir
+            </a>
+
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div style="position: fixed; top: 10%; left: 5%; font-size: 3rem; opacity: 0.3; z-index: -1;">🌸</div>
+<div style="position: fixed; bottom: 15%; right: 8%; font-size: 2.5rem; opacity: 0.3; z-index: -1;">✨</div>
+
+<div class="main-grid" style="display: flex; flex-direction: column; align-items: center; padding-top: 50px;">
+    
+    <a href="{{ path('app_accueil') }}" style="text-decoration: none; color: #ff6b9d; font-weight: bold; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+       <span style="font-size: 1.2rem;">🏠</span> Retourner à l'accueil
+    </a>
+
+    <div class="game-card" style="width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3); border-radius: 20px;">
+        <h2 style="text-align: center; color: #ff6b9d; font-family: 'Pacifico', cursive; margin-bottom: 25px;">Rejoindre la famille 🎀</h2>
+        
+        <form method="post">
+            <label style="display: block; color: #db7093; margin-bottom: 5px;">Pseudo ✨</label>
+            <input type="text" name="pseudo" class="btn-kawaii-outline" style="width:100%; padding:12px; margin-bottom:15px; border-radius: 12px; border: 2px solid #ffb3cc;" placeholder="Ton nom trop mignon..." required>
+
+            <label style="display: block; color: #db7093; margin-bottom: 5px;">Email 🌸</label>
+            <input type="email" name="email" class="btn-kawaii-outline" style="width:100%; padding:12px; margin-bottom:15px; border-radius: 12px; border: 2px solid #ffb3cc;" placeholder="exemple@mail.com" required>
+
+            <label style="display: block; color: #db7093; margin-bottom: 5px;">Mot de passe 🎀</label>
+            <input type="password" name="password" class="btn-kawaii-outline" style="width:100%; padding:12px; margin-bottom:20px; border-radius: 12px; border: 2px solid #ffb3cc;" placeholder="Chut, c'est secret..." required>
+
+            <button class="btn-kawaii btn-kawaii-primary" type="submit" style="width:100%; padding: 12px; font-size: 1.1rem; ">
+                S'inscrire (◕‿◕)
+            </button>
+        </form>
+
+        <div style="margin: 20px 0; display: flex; align-items: center;">
+            <div style="flex:1; height:1px; background:#ffd1e0;"></div>
+            <span style="margin: 0 10px; color: #ffb3cc; font-size: 0.8rem; font-weight: bold;">OU</span>
+            <div style="flex:1; height:1px; background:#ffd1e0;"></div>
+        </div>
+
+        
+                <div style="text-align: center; margin-top: 25px; font-size: 0.9rem;">
+            <span style="color: #888;">Déjà un compte ?</span> 
+            <a href="{{ path('app_login') }}" style="color: #ff6b9d; font-weight: bold; text-decoration: none; border-bottom: 2px dashed #ff6b9d;">Connecte-toi vite ! ✨</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-google {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border: 2px solid #eee;
+        padding: 12px;
+        border-radius: 15px;
+        text-decoration: none;
+        color: #555;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+    .btn-google:hover {
+        background: #fffafa;
+        border-color: #4285F4;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}

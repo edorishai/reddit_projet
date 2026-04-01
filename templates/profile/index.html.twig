@@ -1,0 +1,97 @@
+{# templates/profile/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil Kawaii 🎀{% endblock %}
+
+{% block body %}
+<div style="max-width: 550px; margin: 40px auto; background: white; padding: 35px; border-radius: 40px; box-shadow: 0 15px 40px rgba(255,182,193,0.3); border: 3px solid #fff0f5;">
+    
+    <h2 style="font-family: 'Pacifico'; color: #ff6b9d; text-align: center; font-size: 2.2rem; margin-bottom: 30px;">Mon Profil Kawaii 🎀</h2>
+    
+    {# --- SECTION AVATAR --- #}
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div style="position: relative; display: inline-block;">
+            {% if app.user.avatarUrl %}
+                <img id="preview" src="{{ asset('uploads/avatars/' ~ app.user.avatarUrl) }}" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 5px solid #ffb3cc; box-shadow: 0 5px 15px rgba(255,179,204,0.4);">
+            {% else %}
+                <div id="preview-placeholder" style="width: 130px; height: 130px; border-radius: 50%; background: #fff0f5; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; margin: 0 auto; border: 5px solid #ffb3cc;">🐱</div>
+                <img id="preview" src="" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 5px solid #ffb3cc; display: none;">
+            {% endif %}
+        </div>
+    </div>
+
+    {# --- FORMULAIRE DE MODIFICATION --- #}
+    <form method="post" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+        
+        {# Champ Photo #}
+        <div>
+            <label style="display: block; color: #ff8fb8; font-weight: 800; margin-bottom: 8px; font-size: 0.9rem;">📸 Changer ma photo :</label>
+            <input type="file" name="avatar" id="avatar-input" accept="image/*" onchange="previewImage(this)" 
+                   style="width: 100%; padding: 8px; font-size: 0.8rem; color: #9e7fa0;">
+        </div>
+
+        <hr style="border: 0; border-top: 2px dashed #ffe4f0; margin: 10px 0;">
+
+        {# Champ Pseudo #}
+        <div>
+            <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">🎀 Nom d'utilisateur :</label>
+            <input type="text" name="pseudo" value="{{ app.user.pseudo }}" required 
+                   style="width: 100%; padding: 12px 15px; border-radius: 15px; border: 2px solid #ffb3cc; outline: none; color: #6a4c6a; background: #fffafc;">
+        </div>
+
+        {# Champ Email #}
+        <div>
+            <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">💌 Adresse Mail :</label>
+            <input type="email" name="email" value="{{ app.user.email }}" required 
+                   style="width: 100%; padding: 12px 15px; border-radius: 15px; border: 2px solid #ffb3cc; outline: none; color: #6a4c6a; background: #fffafc;">
+        </div>
+
+        {# Champ Mot de Passe #}
+        <div style="background: #fff9fb; padding: 15px; border-radius: 20px; border: 1px solid #ffe4f0;">
+            <label style="display: block; color: #c77dff; font-weight: 800; margin-bottom: 8px;">🔒 Nouveau mot de passe :</label>
+            <input type="password" name="new_password" placeholder="Laisser vide pour ne pas changer" 
+                   style="width: 100%; padding: 12px 15px; border-radius: 15px; border: 2px solid #e0b3ff; outline: none; color: #6a4c6a;">
+            <small style="color: #9e7fa0; font-size: 0.75rem; display: block; margin-top: 5px;">Reste secret, comme un journal intime ! ✨</small>
+        </div>
+
+        <button type="submit" class="nav-pill nav-pill-filled" style="border: none; width: 100%;  padding: 15px; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3); transition: 0.3s;">
+            Enregistrer les paillettes ✨
+        </button>
+    </form>
+    
+    <div style="margin-top: 25px; text-align: center;">
+        <a href="{{ path('app_accueil') }}" style="color: #ffb3cc; text-decoration: none; font-size: 0.95rem; font-weight: bold;">← Retourner jouer</a>
+    </div>
+{# --- SECTION DÉCONNEXION --- #}
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ffe4f0; text-align: center;">
+        <p style="color: #9e7fa0; font-size: 0.85rem; margin-bottom: 15px;">Tu nous quittes déjà ? 😿</p>
+        
+        <a href="{{ path('app_logout') }}" 
+           style="display: inline-block; width: 100%; padding: 12px; background: #ffb3cc; color: white; text-decoration: none; border-radius: 15px; font-weight: 800; transition: 0.3s; box-shadow: 0 4px 0 #ff8fb8;"
+           onmouseover="this.style.background='#ff8fb8'; this.style.transform='translateY(-2px)'" 
+           onmouseout="this.style.background='#ffb3cc'; this.style.transform='translateY(0)'">
+            Se déconnecter 👋
+        </a>
+    </div>
+
+    <div style="margin-top: 25px; text-align: center;">
+        <a href="{{ path('app_accueil') }}" style="color: #ffb3cc; text-decoration: none; font-size: 0.95rem; font-weight: bold;">← Retourner jouer</a>
+    </div>
+</div> {# FIN DE LA DIV PRINCIPALE #}
+<script>
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.getElementById('preview');
+            const placeholder = document.getElementById('preview-placeholder');
+            
+            img.src = e.target.result;
+            img.style.display = 'inline-block';
+            if(placeholder) placeholder.style.display = 'none';
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+{% endblock %}

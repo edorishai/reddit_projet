@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}🌸 Nouveau Post - GameShare{% endblock %}
+
+{% block body %}
+<div style="max-width: 650px; margin: 40px auto; padding: 20px;">
+    
+    <div style="margin-bottom: 20px; font-size: 0.9rem; color: #ffb3cc;">
+        🏠 Accueil > 🌸 Créer une publication
+    </div>
+
+    <div class="sidebar-card" style="padding: 30px; border: 3px solid #ffe4f0; position: relative;">
+        
+        <h2 style="color: #ff6b9d; font-family: 'Pacifico', cursive; text-align: center; margin-bottom: 30px; font-size: 2rem;">
+            🌸 Créer une publication
+        </h2>
+        
+        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">🎮 Salon :</label>
+                {{ form_widget(form.salon, {'attr': {'style': 'width:100%; padding:12px; border-radius:15px; border: 2px solid #ffb3cc; background-color:white;'}}) }}
+                <div style="color: #ff8fb8; font-size: 0.8rem; margin-top: 5px;">{{ form_errors(form.salon) }}</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">🎀 Titre :</label>
+                {{ form_widget(form.titre, {'attr': {'placeholder': 'Un titre super mignon...', 'style': 'width:100%; padding:12px; border-radius:15px; border: 2px solid #ffb3cc;background-color:white;'}}) }}
+                <div style="color: #ff8fb8; font-size: 0.8rem; margin-top: 5px;">{{ form_errors(form.titre) }}</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">✨ Contenu :</label>
+                {{ form_widget(form.contenu, {'attr': {'placeholder': 'Partage tes astuces ou tes screens !', 'style': 'width:100%; padding:12px; border-radius:15px; border: 2px solid #ffb3cc; min-height: 150px; font-family: inherit;'}}) }}
+                <div style="color: #ff8fb8; font-size: 0.8rem; margin-top: 5px;">{{ form_errors(form.contenu) }}</div>
+            </div>
+
+            <div style="margin-bottom: 25px; padding: 15px; background: #fff0f5; border-radius: 15px; border: 2px dashed #ffb3cc;">
+                <label style="display: block; color: #ff6b9d; font-weight: 800; margin-bottom: 8px;">📸 Images (Max 4) :</label>
+                {{ form_widget(form.images) }}
+                <div style="color: #ff8fb8; font-size: 0.8rem; margin-top: 5px;">{{ form_errors(form.images) }}</div>
+            </div>
+
+            <button type="submit" class="btn-kawaii btn-kawaii-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                ✨ Publier mon post ! ✨
+            </button>
+
+            <a href="{{ path('app_accueil') }}" style="display: block; text-align: center; margin-top: 20px; color: #ffb3cc; text-decoration: none; font-size: 0.9rem;">
+                ❌ Annuler
+            </a>
+
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

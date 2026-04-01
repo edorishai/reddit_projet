@@ -1,0 +1,34 @@
+security:
+    # 1. Gestion du hachage des mots de passe
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    # 2. Où trouver les utilisateurs ?
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email # On utilise l'email pour le login
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            
+            # 3. On active le formulaire de connexion
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_accueil # Redirection après succès
+            
+            # 4. On active la déconnexion
+            logout:
+                path: app_logout
+
+    access_control:
+        # - { path: ^/admin, roles: ROLE_ADMIN }
+        # - { path: ^/profile, roles: ROLE_USER }

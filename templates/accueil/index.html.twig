@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameShare 🎀 Kawaii</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+{{ importmap('app') }}
+
+<style>
+    .vote-btn { 
+        transition: all 0.2s ease-in-out; 
+    }
+    .vote-btn:hover {
+        transform: scale(1.1);
+    }
+    .active-up { 
+        transform: scale(1.2) !important; 
+        filter: drop-shadow(0px 0px 8px #ff6b9d); 
+    }
+    .active-down { 
+        transform: scale(1.2) !important; 
+        filter: drop-shadow(0px 0px 8px #9e7fa0); 
+        opacity: 0.7; 
+    }
+</style>
+
+</head>
+<body>
+
+<div class="sparkle-bg" id="sparkles"></div>
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: white; box-shadow: 0 4px 15px rgba(255, 182, 193, 0.2);">
+  <div class="logo-wrap" style="display: flex; align-items: center; gap: 10px;">
+    <svg class="logo-cat" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 45px; height: 45px;">
+      <ellipse cx="30" cy="38" rx="18" ry="16" fill="#ffb3cc"/>
+      <circle cx="30" cy="22" r="16" fill="#ffb3cc"/>
+      <polygon points="14,12 8,2 20,10" fill="#ff8fb8"/>
+      <polygon points="16,10 10,3 18,8" fill="#ffd1e0"/>
+      <polygon points="46,12 52,2 40,10" fill="#ff8fb8"/>
+      <polygon points="44,10 50,3 42,8" fill="#ffd1e0"/>
+      <ellipse cx="20" cy="26" rx="5" ry="3" fill="#ff8fb8" opacity="0.5"/>
+      <ellipse cx="40" cy="26" rx="5" ry="3" fill="#ff8fb8" opacity="0.5"/>
+      <ellipse cx="24" cy="21" rx="3.5" ry="4" fill="#4a3347"/>
+      <ellipse cx="36" cy="21" rx="3.5" ry="4" fill="#4a3347"/>
+      <circle cx="25.2" cy="19.5" r="1.2" fill="white"/>
+      <circle cx="37.2" cy="19.5" r="1.2" fill="white"/>
+      <ellipse cx="30" cy="27" rx="2" ry="1.3" fill="#ff6b9d"/>
+      <path d="M27 29 Q30 32 33 29" stroke="#ff6b9d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <line x1="14" y1="26" x2="22" y2="27" stroke="#9e7fa0" stroke-width="1" opacity="0.6"/>
+      <line x1="14" y1="29" x2="22" y2="29" stroke="#9e7fa0" stroke-width="1" opacity="0.6"/>
+      <line x1="46" y1="26" x2="38" y2="27" stroke="#9e7fa0" stroke-width="1" opacity="0.6"/>
+      <line x1="46" y1="29" x2="38" y2="29" stroke="#9e7fa0" stroke-width="1" opacity="0.6"/>
+      <path d="M24,8 Q26,5 30,7 Q34,5 36,8 Q34,11 30,9 Q26,11 24,8 Z" fill="#ff3d7f" opacity="0.9"/>
+      <circle cx="30" cy="8" r="2" fill="#ff6b9d"/>
+      <ellipse cx="18" cy="52" rx="8" ry="5" fill="#ffd1e0"/>
+      <ellipse cx="42" cy="52" rx="8" ry="5" fill="#ffd1e0"/>
+    </svg>
+    <span class="logo-text" style="font-family: 'Pacifico', cursive; color: #ff6b9d; font-size: 1.5rem;">GameShare</span>
+  </div>
+
+  <nav class="nav-pills" style="display: flex; gap: 10px;">
+    <a href="{{ path('app_accueil') }}" class="nav-pill nav-pill-outline">🏠 Accueil</a>
+    <a href="{{ path('app_publication_new') }}" class="nav-pill nav-pill-filled">+ Créer</a>
+  </nav>
+
+  <div class="user-area" style="display: flex; align-items: center; gap: 15px;">
+    {% if app.user %}
+<div class="user-chip" style="display: flex; align-items: center; background: #fff0f5; padding: 5px 15px; border-radius: 50px; border: 2px solid #ffb3cc;">
+    <a href="{{ path('app_profile') }}" style="text-decoration: none; display: flex; align-items: center;">
+        <div class="user-avatar" style="margin-right: 8px; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: white;">
+            {% if app.user.avatarUrl %}
+                <img src="{{ asset('uploads/avatars/' ~ app.user.avatarUrl) }}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+                🐱
+            {% endif %}
+        </div>
+        <span style="font-weight: 800; color: #ff6b9d; font-size: 0.9rem;">u/{{ app.user.pseudo }}</span>
+    </a>
+    <span class="online-dot" style="width: 8px; height: 8px; background: #4ade80; border-radius: 50%; margin-left: 8px; border: 1px solid white;"></span>
+</div>
+    {% else %}
+        <a href="{{ path('app_login') }}" class="nav-pill nav-pill-filled" style="text-decoration: none;">
+            Connexion 🎀
+        </a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="hero-banner">
+  <div class="hero-card">
+    <div class="hero-text">
+      <h2>Bienvenue sur GameShare ! 🌸</h2>
+      <p>L'endroit le plus mignon pour partager<br>tes jeux, astuces et bons plans entre amis~ ✨</p>
+      <a href="#" class="hero-btn">
+        🎀 Rejoins la communauté
+      </a>
+    </div>
+    <div class="hero-cat-wrap">
+      <span class="hero-stars">⭐</span>
+      <span class="hero-stars">💖</span>
+      <span class="hero-stars">✨</span>
+      <svg class="hero-cat-emoji" viewBox="0 0 100 100" style="width:130px;height:130px;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="68" rx="28" ry="24" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="50" cy="40" r="26" fill="rgba(255,255,255,0.28)"/>
+        <polygon points="24,22 16,6 34,18" fill="rgba(255,255,255,0.4)"/>
+        <polygon points="26,20 19,7 30,16" fill="rgba(255,100,130,0.3)"/>
+        <polygon points="76,22 84,6 66,18" fill="rgba(255,255,255,0.4)"/>
+        <polygon points="74,20 81,7 70,16" fill="rgba(255,100,130,0.3)"/>
+        <ellipse cx="37" cy="43" rx="5" ry="6" fill="rgba(50,30,50,0.7)"/>
+        <ellipse cx="63" cy="43" rx="5" ry="6" fill="rgba(50,30,50,0.7)"/>
+        <circle cx="38.5" cy="41" r="1.8" fill="white"/>
+        <circle cx="64.5" cy="41" r="1.8" fill="white"/>
+        <ellipse cx="33" cy="48" rx="7" ry="4" fill="rgba(255,180,200,0.5)"/>
+        <ellipse cx="67" cy="48" rx="7" ry="4" fill="rgba(255,180,200,0.5)"/>
+        <ellipse cx="50" cy="51" rx="3" ry="2" fill="rgba(255,100,130,0.6)"/>
+        <path d="M45 54 Q50 58 55 54" stroke="rgba(255,100,130,0.7)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M40,18 Q44,13 50,16 Q56,13 60,18 Q56,22 50,19 Q44,22 40,18 Z" fill="white" opacity="0.8"/>
+        <circle cx="50" cy="18" r="3" fill="rgba(255,150,180,0.8)"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+<div class="main-grid">
+
+  <div class="publications-list">
+
+    <div class="section-header">
+      <span>🎀</span>
+      <h3>Publications récentes</h3>
+      <div class="ribbon-line"></div>
+      <span>🌸</span>
+    </div>
+
+{% for pub in publications %}
+    
+    {# 💡 Calcul des votes pour l'affichage initial #}
+    {% set upvotes = pub.votes|filter(v => v.valeur == 1)|length %}
+    {% set downvotes = pub.votes|filter(v => v.valeur == -1)|length %}
+    
+    {# 💡 On vérifie si l'utilisateur actuel a déjà voté pour mettre le bouton en surbrillance #}
+    {% set userVoteValue = 0 %}
+    {% if app.user %}
+        {% for vote in pub.votes %}
+            {% if vote.user == app.user %}
+                {% set userVoteValue = vote.valeur %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <div class="game-card" style="
+        background: white; 
+        border-radius: 24px; 
+        margin-bottom: 30px; 
+        overflow: hidden; 
+        box-shadow: 0 10px 25px rgba(255, 182, 193, 0.15); 
+        border: 1px solid #fff0f5;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    ">
+        <div class="card-top-bar" style="height: 6px; background: linear-gradient(90deg, #ff6b9d, #c77dff);"></div>
+        
+        <div class="card-body" style="padding: 20px;">
+            <div class="card-layout" style="display: flex; gap: 20px;">
+                
+                {# 💡 NOUVELLE COLONNE DE VOTE 💡 #}
+                <div class="vote-col" style="display: flex; flex-direction: column; align-items: center; width: 50px; gap: 15px; background: #fff9fb; padding: 15px 5px; border-radius: 30px; border: 1px solid #ffe4f0; height: fit-content;">
+                    
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <button class="vote-btn up js-vote {% if userVoteValue == 1 %}active-up{% endif %}" data-id="{{ pub.id }}" data-dir="up" style="background: none; border: none; font-size: 1.6rem; ">💖</button>
+                        <span class="vote-count" id="up-count-{{ pub.id }}" style="font-weight: 900; color: #ff3d7f; font-size: 1.1rem;">{{ upvotes }}</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <button class="vote-btn down js-vote {% if userVoteValue == -1 %}active-down{% endif %}" data-id="{{ pub.id }}" data-dir="down" style="background: none; border: none; font-size: 1.6rem;  filter: grayscale(1);">🩶</button>
+                        <span class="vote-count" id="down-count-{{ pub.id }}" style="font-weight: 800; color: #9e7fa0; font-size: 1rem;">{{ downvotes }}</span>
+                    </div>
+
+                </div>
+
+                <div class="card-content" style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                          {% if pub.salon %}
+                          <a href="{{ path('app_salon_show', {'slug': pub.salon.slug}) }}" class="cat-badge" style="text-decoration: none; --badge-bg:#ffe4f0;--badge-col:#ff6b9d;--badge-border:#ffb3cc; cursor:pointer;">
+                              🎮 r/{{ pub.salon.nom }}
+                          </a>
+                      {% else %}
+                          <span class="cat-badge" style="--badge-bg:#eee;--badge-col:#888;--badge-border:#ccc;">
+                              🎮 Sans salon
+                          </span>
+                      {% endif %}
+
+                        {# --- ACTIONS DE MODIFICATION / SUPPRESSION (Look Bouton) --- #}
+                        {% if app.user and app.user == pub.auteur %}
+                            <div style="display: flex; gap: 8px;">
+                                <a href="{{ path('app_publication_edit', {'id': pub.id}) }}" 
+                                   style="background: #e3f2fd; color: #1e88e5; padding: 6px 12px; border-radius: 12px; font-size: 0.75rem; text-decoration: none; font-weight: 800; border: 1px solid #bbdefb; transition: 0.3s;">
+                                    ✏️ Modifier
+                                </a>
+                                <form method="post" action="{{ path('app_publication_delete', {'id': pub.id}) }}" onsubmit="return confirm('Supprimer ce post ? 😿');" style="display: inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ pub.id) }}">
+                                    <button style="background: #ffebee; color: #e53935; padding: 6px 12px; border-radius: 12px; font-size: 0.75rem; border: 1px solid #ffcdd2; font-weight: 800; ">
+                                        🗑️
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h2 class="card-title" style="font-size: 1.4rem; color: #4a3347; margin-bottom: 10px; font-weight: 800;">
+                        {{ pub.titre }}
+                    </h2>
+                    
+                    <p class="card-desc" style="color: #6a4c6a; line-height: 1.6; font-size: 0.95rem; margin-bottom: 20px;">
+                        {{ pub.contenu|nl2br }}
+                    </p>
+
+                    {# IMAGES #}
+                    {% if pub.imageUrl is not empty %}
+                        <div class="pub-images-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 20px; border-radius: 15px; overflow: hidden;">
+                            {% for image in pub.imageUrl %}
+                                <img src="{{ asset('uploads/publications/' ~ image) }}" style="width: 100%; height: 250px; object-fit: cover;">
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+{# --- SECTION COMMENTAIRES (Style Bulles) --- #}
+<div class="comments-section" style="background: #fdf2f7; border-radius: 20px; padding: 15px; border: 1px solid #ffd1e0;">
+    <h4 style="color: #ff8fb8; font-size: 0.85rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+        💬 {{ pub.commentaires|length }} Petits mots
+    </h4>
+    
+    <div class="comments-list" style="max-height: 250px; overflow-y: auto; margin-bottom: 15px; padding-right: 5px;">
+        {% for com in pub.commentaires %}
+            <div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;">
+{# Remplace le <div style="width: 30px; height: 30px; ...">🐱</div> par ceci : #}
+<div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #ffd1e0; flex-shrink: 0; overflow: hidden;">
+    {% if com.auteur.avatarUrl %}
+        <img src="{{ asset('uploads/avatars/' ~ com.auteur.avatarUrl) }}" style="width: 100%; height: 100%; object-fit: cover;">
+    {% else %}
+        <span style="font-size: 0.8rem;">🐱</span>
+    {% endif %}
+</div>
+                <div style="background: white; padding: 10px 15px; border-radius: 18px; border-top-left-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); border: 1px solid #fff0f5; flex: 1; position: relative;">
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="color: #ff6b9d; font-weight: 800; font-size: 0.75rem;">u/{{ com.auteur.pseudo }}</span>
+                            <span style="color: #ffb3cc; font-size: 0.65rem;">• {{ com.createdAt|date('d/m H:i') }}</span>
+                        </div>
+
+                        {# --- BOUTON SUPPRIMER MIEUX INTÉGRÉ --- #}
+                        {% if app.user and app.user == com.auteur %}
+                            <form method="post" action="{{ path('app_commentaire_delete', {'id': com.id}) }}" onsubmit="return confirm('Supprimer ton message ? 😿');" style="margin: 0;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-comment' ~ com.id) }}">
+                                <button type="submit" style="background: none; border: none; padding: 0;  font-size: 0.75rem; color: #ffb3cc; transition: transform 0.2s, color 0.2s;" onmouseover="this.style.color='#ff6b9d'; this.style.transform='scale(1.2)'" onmouseout="this.style.color='#ffb3cc'; this.style.transform='scale(1)'" title="Supprimer">
+                                    🗑️
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                    <div style="color: #4a3347; font-size: 0.85rem; line-height: 1.4; word-break: break-word;">
+                        {{ com.contenu }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #ffb3cc; font-size: 0.8rem; font-style: italic; padding: 10px;">Encore aucun petit mot... ✨</p>
+        {% endfor %}
+    </div>
+
+    {% if app.user %}
+        {# On ajoute aussi le token CSRF ici pour éviter l'erreur de tout à l'heure #}
+        <form action="{{ path('app_commentaire_add', {'id': pub.id}) }}" method="POST" style="display: flex; gap: 10px; background: white; padding: 5px; border-radius: 30px; border: 2px solid #ffb3cc;">
+            <input type="hidden" name="_token" value="{{ csrf_token('add-comment' ~ pub.id) }}">
+            <input type="text" name="contenu" placeholder="Écris quelque chose de gentil..." required 
+                   style="flex: 1; border: none; padding: 8px 15px; font-size: 0.85rem; outline: none; border-radius: 30px;">
+            <button type="submit" style="background: #ff6b9d; color: white; border: none; border-radius: 50%; width: 35px; height: 35px;  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 #ff3d7f;">
+                🌸
+            </button>
+        </form>
+    {% endif %}
+</div>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #fff0f5;">
+                        <button style="background: none; border: 1px solid #ffd1e0; color: #ff8fb8; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;  transition: 0.3s;">🔗 Partager</button>
+{# Cherche la div "card-footer" et modifie la partie auteur : #}
+<div style="display: flex; align-items: center; gap: 8px;">
+    <div style="width: 20px; height: 20px; border-radius: 50%; overflow: hidden; background: #fff0f5; border: 1px solid #ffb3cc; display: flex; align-items: center; justify-content: center;">
+        {% if pub.auteur.avatarUrl %}
+            <img src="{{ asset('uploads/avatars/' ~ pub.auteur.avatarUrl) }}" style="width: 100%; height: 100%; object-fit: cover;">
+        {% else %}
+            <span style="font-size: 0.5rem;">🐱</span>
+        {% endif %}
+    </div>
+    <span style="font-size: 0.8rem; font-weight: 800; color: #4a3347;">u/{{ pub.auteur.pseudo|default('Anonyme') }}</span>
+    <span style="font-size: 0.65rem; color: #ffb3cc;">• {{ pub.createdAt|date('d/m') }}</span>
+</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+
+<aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h3>À propos 🐱</h3>
+      <p class="about-text">
+        <span class="heart-pulse">💖</span> Bienvenue sur <strong>GameShare</strong> !<br>
+        Le coin le plus mignon pour partager tes meilleurs jeux, astuces et bons plans. 🌸🎮
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <span class="stat-num">48k</span>
+          <span class="stat-lbl">✨ Membres</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">1.2k</span>
+          <span class="stat-lbl">🟢 En ligne</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">12</span>
+          <span class="stat-lbl">🎀 Salons</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">342</span>
+          <span class="stat-lbl">📝 Posts/jour</span>
+        </div>
+      </div>
+      <a href="{{ path('app_salon_new') }}" class="btn-kawaii btn-kawaii-primary" style="text-decoration: none; display: block; text-align: center; margin-bottom: 10px;">
+    ✨ Créer un salon
+      </a>
+    </div>
+
+  <div class="sidebar-card">
+      <h3>Liste des Salons 🏆</h3>
+      <div class="community-list">
+        
+        {# ON FAIT UNE BOUCLE SUR TES VRAIS SALONS #}
+        {% for salon in salons %}
+            <div class="community-item">
+              <div class="community-icon" style="background:linear-gradient(135deg,#ff6b9d,#c77dff);">🌸</div>
+              <div>
+                <div class="community-name">
+                    {# Le lien magique vers la page du salon #}
+                    <a href="{{ path('app_salon_show', {'slug': salon.slug}) }}" style="text-decoration: none; color: inherit;">
+                        r/{{ salon.nom }}
+                    </a>
+                </div>
+                {# On affiche un petit bout de la description #}
+                <div class="community-members" style="font-size: 0.75rem; color: #888;">
+                    {{ salon.description|slice(0, 25) }}...
+                </div>
+              </div>
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 10px; color: #9e7fa0; font-size: 0.9rem;">
+                Aucun salon créé pour le moment 😿
+            </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // === 1. GESTION DES CLICS SUR LES VOTES ===
+    const voteButtons = document.querySelectorAll('.js-vote');
+
+    voteButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const pubId = this.dataset.id;
+            const direction = this.dataset.dir;
+
+            fetch(`/publication/${pubId}/vote/${direction}`, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json())
+            .then(data => {
+               if (data.redirect) {
+                    window.location.href = data.redirect;
+                    return; // On arrête l'exécution ici
+                }
+                if (data.error) {
+                    return alert(data.error); 
+                }
+
+                // Mise à jour des compteurs
+                document.getElementById(`up-count-${pubId}`).textContent = data.upvotes;
+                document.getElementById(`down-count-${pubId}`).textContent = data.downvotes;
+
+                // On enlève les effets de tous les boutons de cette publication
+                const upBtn = document.querySelector(`.js-vote[data-id="${pubId}"][data-dir="up"]`);
+                const downBtn = document.querySelector(`.js-vote[data-id="${pubId}"][data-dir="down"]`);
+                
+                upBtn.classList.remove('active-up');
+                downBtn.classList.remove('active-down');
+
+                // On applique l'effet si l'utilisateur a voté
+                if (data.userVote === 1) {
+                    upBtn.classList.add('active-up');
+                } else if (data.userVote === -1) {
+                    downBtn.classList.add('active-down');
+                }
+            })
+            .catch(error => console.error('Erreur:', error));
+        });
+    });
+
+    // === 2. ASTUCE "TEMPS RÉEL" (Auto-Refresh des scores) ===
+    // Demande au serveur les nouveaux scores toutes les 10 secondes en arrière-plan
+    setInterval(() => {
+        fetch(window.location.href, { 
+            headers: { 'X-Requested-With': 'XMLHttpRequest' } 
+        })
+        .then(response => response.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            
+            // On met à jour tous les compteurs discrètement
+            document.querySelectorAll('.vote-count').forEach(counter => {
+                const newCounter = doc.getElementById(counter.id);
+                if (newCounter && counter.textContent !== newCounter.textContent) {
+                    counter.textContent = newCounter.textContent;
+                    // Petit effet visuel quand le score d'un collègue apparait
+                    counter.style.transform = 'scale(1.2)';
+                    setTimeout(() => counter.style.transform = 'scale(1)', 300);
+                }
+            });
+        });
+    }, 10000); // 10000 millisecondes = 10 secondes
+});
+</script>
+
+</body>
+</html>
